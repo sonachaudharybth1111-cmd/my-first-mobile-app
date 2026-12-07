@@ -1,359 +1,389 @@
-PROJECT_NAME = "Multi-AI Collaboration App"
 
-PLATFORM = "Android"
-FRAMEWORK = "React Native + Expo"
-LANGUAGE = "TypeScript"
-BACKEND = "Node.js + Express"
-DATABASE = "SQLite / PostgreSQL"
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe Game</title>
 
-APP_CONFIG = {
-    app_name: "Multi-AI",
-    app_type: "AI Collaboration Platform",
-    default_language: "Hindi",
-    supported_languages: ["Hindi", "English", "Hinglish"],
-    theme: ["Light", "Dark"],
-    mobile_first: true
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-// =====================================
-// 1. AI AGENT CONFIGURATION
-// =====================================
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #10152e, #29205b);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
 
-AI_AGENTS = {
+.game {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
 
-    AGENT_1: {
-        name: "Researcher",
-        role: "Independent Research and Analysis",
-        tasks: [
-            "Understand user questions",
-            "Analyze the problem",
-            "Provide factual information",
-            "Generate an independent answer"
-        ]
-    },
+h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+  color: #a9baff;
+}
 
-    AGENT_2: {
-        name: "Critical Thinker",
-        role: "Critical Analysis and Fact Checking",
-        tasks: [
-            "Review Agent 1 response",
-            "Identify mistakes",
-            "Challenge weak arguments",
-            "Find missing information",
-            "Suggest improvements"
-        ]
-    },
+.subtitle {
+  color: #c2c8df;
+  margin-bottom: 25px;
+}
 
-    AGENT_3: {
-        name: "Innovator",
-        role: "Creative Thinking and Solution Development",
-        tasks: [
-            "Analyze other agents' responses",
-            "Provide alternative perspectives",
-            "Suggest innovative solutions",
-            "Combine useful ideas"
-        ]
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.score {
+  flex: 1;
+  background: #242c50;
+  padding: 14px 5px;
+  border-radius: 14px;
+}
+
+.score strong {
+  display: block;
+  font-size: 25px;
+  margin-top: 5px;
+}
+
+.status {
+  background: #242c50;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 16px;
+  background: #303b68;
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cell:active {
+  transform: scale(0.94);
+}
+
+.cell.x {
+  color: #62d9ff;
+}
+
+.cell.o {
+  color: #ff85bd;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+
+button.action {
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #758aff;
+  color: white;
+}
+
+button.secondary {
+  background: #39466e;
+}
+
+.mode {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.mode button {
+  flex: 1;
+}
+
+.mode button.selected {
+  background: #758aff;
+}
+
+footer {
+  color: #9da9cc;
+  font-size: 12px;
+  margin-top: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="game">
+
+  <h1>❌ TIC TAC TOE ⭕</h1>
+  <p class="subtitle">अपनी चाल चलो और गेम जीतो!</p>
+
+  <div class="scoreboard">
+    <div class="score">
+      खिलाड़ी X
+      <strong id="scoreX">0</strong>
+    </div>
+
+    <div class="score">
+      खिलाड़ी O
+      <strong id="scoreO">0</strong>
+    </div>
+
+    <div class="score">
+      ड्रॉ
+      <strong id="scoreD">0</strong>
+    </div>
+  </div>
+
+  <div class="mode">
+    <button class="action selected" id="computerMode">
+      🤖 कंप्यूटर
+    </button>
+
+    <button class="action secondary" id="friendMode">
+      👥 दो खिलाड़ी
+    </button>
+  </div>
+
+  <div class="status" id="status">
+    आपकी बारी है — X
+  </div>
+
+  <div class="board" id="board">
+    <button class="cell" data-index="0"></button>
+    <button class="cell" data-index="1"></button>
+    <button class="cell" data-index="2"></button>
+    <button class="cell" data-index="3"></button>
+    <button class="cell" data-index="4"></button>
+    <button class="cell" data-index="5"></button>
+    <button class="cell" data-index="6"></button>
+    <button class="cell" data-index="7"></button>
+    <button class="cell" data-index="8"></button>
+  </div>
+
+  <div class="controls">
+    <button class="action" id="restart">
+      🔄 नया गेम
+    </button>
+
+    <button class="action secondary" id="reset">
+      स्कोर रीसेट करें
+    </button>
+  </div>
+
+  <footer>
+    Made with ❤️ | Tic Tac Toe Game
+  </footer>
+
+</main>
+
+<script>
+const cells = [...document.querySelectorAll(".cell")];
+const statusText = document.getElementById("status");
+
+let board = Array(9).fill("");
+let currentPlayer = "X";
+let gameOver = false;
+let mode = "computer";
+
+let scores = { X: 0, O: 0, D: 0 };
+
+const winningPatterns = [
+  [0,1,2], [3,4,5], [6,7,8],
+  [0,3,6], [1,4,7], [2,5,8],
+  [0,4,8], [2,4,6]
+];
+
+function checkWinner() {
+  for (const pattern of winningPatterns) {
+    const [a,b,c] = pattern;
+
+    if (
+      board[a] &&
+      board[a] === board[b] &&
+      board[a] === board[c]
+    ) {
+      return board[a];
     }
-};
+  }
 
-// =====================================
-// 2. MAIN DISCUSSION ENGINE
-// =====================================
+  return board.every(cell => cell !== "") ? "draw" : null;
+}
 
-FUNCTION START_DISCUSSION(user_question):
+function updateScore() {
+  document.getElementById("scoreX").textContent = scores.X;
+  document.getElementById("scoreO").textContent = scores.O;
+  document.getElementById("scoreD").textContent = scores.D;
+}
 
-    VALIDATE(user_question)
+function finishGame(result) {
+  gameOver = true;
 
-    agent_1_answer = AI_AGENT_1.ANALYZE(user_question)
+  if (result === "draw") {
+    scores.D++;
+    statusText.textContent = "🤝 गेम ड्रॉ हो गया!";
+  } else {
+    scores[result]++;
+    statusText.textContent = "🎉 खिलाड़ी " + result + " जीत गया!";
+  }
 
-    agent_2_answer = AI_AGENT_2.REVIEW(
-        user_question,
-        agent_1_answer
-    )
+  updateScore();
+}
 
-    agent_3_answer = AI_AGENT_3.ANALYZE(
-        user_question,
-        agent_1_answer,
-        agent_2_answer
-    )
+function makeMove(index) {
+  if (gameOver || board[index] !== "") return;
 
-    DISCUSSION = COLLECT_RESPONSES(
-        agent_1_answer,
-        agent_2_answer,
-        agent_3_answer
-    )
+  if (mode === "computer" && currentPlayer === "O") return;
 
-    IF DISCUSSION_NEEDS_IMPROVEMENT:
-        DISCUSSION = RUN_ADDITIONAL_ROUND(
-            DISCUSSION,
-            MAX_ROUNDS = 3
-        )
+  placeMove(index);
 
-    final_answer = GENERATE_FINAL_ANSWER(DISCUSSION)
+  if (gameOver) return;
 
-    RETURN final_answer
+  if (mode === "computer") {
+    currentPlayer = "O";
+    statusText.textContent = "🤖 कंप्यूटर की बारी...";
+    setTimeout(computerMove, 450);
+  } else {
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    statusText.textContent = "खिलाड़ी " + currentPlayer + " की बारी";
+  }
+}
 
+function placeMove(index) {
+  board[index] = currentPlayer;
+  cells[index].textContent = currentPlayer;
+  cells[index].classList.add(currentPlayer.toLowerCase());
+  cells[index].disabled = true;
 
-// =====================================
-// 3. FINAL ANSWER ENGINE
-// =====================================
+  const result = checkWinner();
 
-FUNCTION GENERATE_FINAL_ANSWER(DISCUSSION):
+  if (result) {
+    finishGame(result);
+  }
+}
 
-    RETURN {
-        best_answer: "Best combined answer",
-        key_findings: "Important findings",
-        strongest_arguments: "Best arguments",
-        detected_errors: "Mistakes identified",
-        disagreements: "Unresolved disagreements",
-        recommendations: "Practical suggestions",
-        confidence: "Explained confidence level",
-        sources: "Available supporting sources"
-    }
+function computerMove() {
+  if (gameOver) return;
 
+  const available = board
+    .map((value, index) => value === "" ? index : null)
+    .filter(index => index !== null);
 
-// =====================================
-// 4. APPLICATION SCREENS
-// =====================================
+  if (available.length === 0) return;
 
-SCREENS = [
+  const move = findBestMove("O") ??
+               findBestMove("X") ??
+               available[Math.floor(Math.random() * available.length)];
 
-    HOME_SCREEN = {
-        components: [
-            "App Logo",
-            "Welcome Message",
-            "Question Input",
-            "Submit Button",
-            "Three AI Agent Cards",
-            "Recent Discussions",
-            "New Discussion Button",
-            "Settings Button"
-        ]
-    },
+  currentPlayer = "O";
+  placeMove(move);
 
-    DISCUSSION_SCREEN = {
-        components: [
-            "Researcher Response",
-            "Critical Thinker Response",
-            "Innovator Response",
-            "Discussion Progress",
-            "Discussion Round",
-            "Stop Discussion Button"
-        ]
-    },
+  if (!gameOver) {
+    currentPlayer = "X";
+    statusText.textContent = "आपकी बारी है — X";
+  }
+}
 
-    FINAL_ANSWER_SCREEN = {
-        components: [
-            "Combined Final Answer",
-            "Key Findings",
-            "Important Disagreements",
-            "Sources",
-            "Copy Button",
-            "Share Button",
-            "Regenerate Button"
-        ]
-    },
+function findBestMove(player) {
+  for (const index of board.map((v, i) => v === "" ? i : null)
+                           .filter(i => i !== null)) {
+    board[index] = player;
+    const wins = checkWinner() === player;
+    board[index] = "";
 
-    HISTORY_SCREEN = {
-        components: [
-            "Previous Discussions",
-            "Search History",
-            "Rename Discussion",
-            "Delete Discussion"
-        ]
-    },
+    if (wins) return index;
+  }
 
-    SETTINGS_SCREEN = {
-        components: [
-            "AI Provider Settings",
-            "Model Selection",
-            "Language Selection",
-            "Theme Selection",
-            "Discussion Depth",
-            "Privacy Settings",
-            "API Status"
-        ]
-    }
-];
+  return null;
+}
 
+function newGame() {
+  board = Array(9).fill("");
+  currentPlayer = "X";
+  gameOver = false;
 
-// =====================================
-// 5. AI PROVIDER INTEGRATION
-// =====================================
+  cells.forEach(cell => {
+    cell.textContent = "";
+    cell.disabled = false;
+    cell.classList.remove("x", "o");
+  });
 
-AI_PROVIDERS = [
-    "OpenAI",
-    "Google Gemini",
-    "Anthropic Claude"
-];
+  statusText.textContent = "आपकी बारी है — X";
+}
 
-PROVIDER_REQUIREMENTS = {
-    secure_api_keys: true,
-    backend_only: true,
-    retry_failed_requests: true,
-    error_handling: true,
-    provider_selection: true,
-    usage_tracking: true
-};
+function setMode(newMode) {
+  mode = newMode;
 
+  document.getElementById("computerMode")
+    .classList.toggle("selected", mode === "computer");
 
-// =====================================
-// 6. DISCUSSION DEPTH
-// =====================================
+  document.getElementById("friendMode")
+    .classList.toggle("selected", mode === "friend");
 
-DISCUSSION_MODES = {
+  newGame();
+}
 
-    QUICK: {
-        independent_answers: 3,
-        review_rounds: 1
-    },
+cells.forEach(cell => {
+  cell.addEventListener("click", () => {
+    makeMove(Number(cell.dataset.index));
+  });
+});
 
-    BALANCED: {
-        independent_answers: 3,
-        review_rounds: 2
-    },
+document.getElementById("restart")
+  .addEventListener("click", newGame);
 
-    DEEP: {
-        independent_answers: 3,
-        review_rounds: 3
-    }
-};
+document.getElementById("reset")
+  .addEventListener("click", () => {
+    scores = { X: 0, O: 0, D: 0 };
+    updateScore();
+    newGame();
+  });
 
+document.getElementById("computerMode")
+  .addEventListener("click", () => setMode("computer"));
 
-// =====================================
-// 7. ADDITIONAL FEATURES
-// =====================================
+document.getElementById("friendMode")
+  .addEventListener("click", () => setMode("friend"));
 
-FEATURES = [
-    "Copy Individual AI Response",
-    "Copy Final Answer",
-    "Share Discussion",
-    "Export Discussion",
-    "Save Important Answers",
-    "Search Chat History",
-    "Regenerate Response",
-    "Stop Discussion",
-    "Retry Failed Requests",
-    "Loading Indicators",
-    "API Usage Tracking",
-    "Cost Estimation"
-];
+updateScore();
+</script>
 
-
-// =====================================
-// 8. DATABASE STRUCTURE
-// =====================================
-
-DATABASE_TABLES = {
-
-    USERS: [
-        "id",
-        "created_at",
-        "settings"
-    ],
-
-    DISCUSSIONS: [
-        "id",
-        "user_id",
-        "question",
-        "final_answer",
-        "created_at"
-    ],
-
-    AI_RESPONSES: [
-        "id",
-        "discussion_id",
-        "agent_name",
-        "model_name",
-        "response",
-        "round_number",
-        "created_at"
-    ],
-
-    API_CONFIGURATIONS: [
-        "id",
-        "provider",
-        "model",
-        "enabled"
-    ]
-};
-
-
-// =====================================
-// 9. SECURITY REQUIREMENTS
-// =====================================
-
-SECURITY = {
-    api_keys_in_frontend: false,
-    secrets_in_public_github: false,
-    backend_secret_storage: true,
-    input_validation: true,
-    secure_network_requests: true,
-    user_data_protection: true
-};
-
-
-// =====================================
-// 10. DEVELOPMENT WORKFLOW
-// =====================================
-
-DEVELOPMENT_STAGES = [
-
-    "01. Project Setup",
-    "02. Mobile UI Development",
-    "03. Navigation Setup",
-    "04. Backend Development",
-    "05. AI Provider Integration",
-    "06. Multi-Agent Discussion Engine",
-    "07. Final Answer Engine",
-    "08. Chat History",
-    "09. Settings and Preferences",
-    "10. Security Implementation",
-    "11. Testing and Debugging",
-    "12. Android App Build"
-];
-
-
-// =====================================
-// 11. FINAL PROJECT REQUIREMENTS
-// =====================================
-
-FINAL_REQUIREMENTS = {
-    real_ai_agents: true,
-    independent_ai_analysis: true,
-    agent_to_agent_review: true,
-    collaborative_final_answer: true,
-    mobile_responsive_ui: true,
-    hindi_support: true,
-    secure_backend: true,
-    github_source_code: true,
-    scalable_architecture: true
-};
-
-
-// =====================================
-// 12. DEVELOPMENT INSTRUCTIONS
-// =====================================
-
-DEVELOPER_RULES = [
-    "Build a genuinely functional application",
-    "Do not use hardcoded fake AI responses",
-    "Use real AI API integrations",
-    "Keep frontend and backend separate",
-    "Write clean TypeScript code",
-    "Explain every development step in Hindi",
-    "Provide complete copy-ready code",
-    "Specify the exact file for every code block",
-    "Never expose API secrets",
-    "Test every important feature"
-];
-
-START_PROJECT = true;
-FIRST_TASK = "Create the initial project architecture";
-
-TEACHING_LANGUAGE = "Simple Hindi";
-LEARNING_LEVEL = "Complete Beginner";
-USER_DEVICE = "Samsung Galaxy S25 Ultra";
-COMPUTER_AVAILABLE = false;
-
-INSTRUCTION = "Teach one small step at a time. Wait for user confirmation before proceeding.";
+</body>
+</html>

@@ -1,11 +1,359 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My First App</title>
-</head>
-<body>
-<h1>Hello World!</h1>
-<p>मेरा पहला मोबाइल ऐप बन रहा है।</p>
-</body>
-</html>
+PROJECT_NAME = "Multi-AI Collaboration App"
+
+PLATFORM = "Android"
+FRAMEWORK = "React Native + Expo"
+LANGUAGE = "TypeScript"
+BACKEND = "Node.js + Express"
+DATABASE = "SQLite / PostgreSQL"
+
+APP_CONFIG = {
+    app_name: "Multi-AI",
+    app_type: "AI Collaboration Platform",
+    default_language: "Hindi",
+    supported_languages: ["Hindi", "English", "Hinglish"],
+    theme: ["Light", "Dark"],
+    mobile_first: true
+}
+
+// =====================================
+// 1. AI AGENT CONFIGURATION
+// =====================================
+
+AI_AGENTS = {
+
+    AGENT_1: {
+        name: "Researcher",
+        role: "Independent Research and Analysis",
+        tasks: [
+            "Understand user questions",
+            "Analyze the problem",
+            "Provide factual information",
+            "Generate an independent answer"
+        ]
+    },
+
+    AGENT_2: {
+        name: "Critical Thinker",
+        role: "Critical Analysis and Fact Checking",
+        tasks: [
+            "Review Agent 1 response",
+            "Identify mistakes",
+            "Challenge weak arguments",
+            "Find missing information",
+            "Suggest improvements"
+        ]
+    },
+
+    AGENT_3: {
+        name: "Innovator",
+        role: "Creative Thinking and Solution Development",
+        tasks: [
+            "Analyze other agents' responses",
+            "Provide alternative perspectives",
+            "Suggest innovative solutions",
+            "Combine useful ideas"
+        ]
+    }
+};
+
+// =====================================
+// 2. MAIN DISCUSSION ENGINE
+// =====================================
+
+FUNCTION START_DISCUSSION(user_question):
+
+    VALIDATE(user_question)
+
+    agent_1_answer = AI_AGENT_1.ANALYZE(user_question)
+
+    agent_2_answer = AI_AGENT_2.REVIEW(
+        user_question,
+        agent_1_answer
+    )
+
+    agent_3_answer = AI_AGENT_3.ANALYZE(
+        user_question,
+        agent_1_answer,
+        agent_2_answer
+    )
+
+    DISCUSSION = COLLECT_RESPONSES(
+        agent_1_answer,
+        agent_2_answer,
+        agent_3_answer
+    )
+
+    IF DISCUSSION_NEEDS_IMPROVEMENT:
+        DISCUSSION = RUN_ADDITIONAL_ROUND(
+            DISCUSSION,
+            MAX_ROUNDS = 3
+        )
+
+    final_answer = GENERATE_FINAL_ANSWER(DISCUSSION)
+
+    RETURN final_answer
+
+
+// =====================================
+// 3. FINAL ANSWER ENGINE
+// =====================================
+
+FUNCTION GENERATE_FINAL_ANSWER(DISCUSSION):
+
+    RETURN {
+        best_answer: "Best combined answer",
+        key_findings: "Important findings",
+        strongest_arguments: "Best arguments",
+        detected_errors: "Mistakes identified",
+        disagreements: "Unresolved disagreements",
+        recommendations: "Practical suggestions",
+        confidence: "Explained confidence level",
+        sources: "Available supporting sources"
+    }
+
+
+// =====================================
+// 4. APPLICATION SCREENS
+// =====================================
+
+SCREENS = [
+
+    HOME_SCREEN = {
+        components: [
+            "App Logo",
+            "Welcome Message",
+            "Question Input",
+            "Submit Button",
+            "Three AI Agent Cards",
+            "Recent Discussions",
+            "New Discussion Button",
+            "Settings Button"
+        ]
+    },
+
+    DISCUSSION_SCREEN = {
+        components: [
+            "Researcher Response",
+            "Critical Thinker Response",
+            "Innovator Response",
+            "Discussion Progress",
+            "Discussion Round",
+            "Stop Discussion Button"
+        ]
+    },
+
+    FINAL_ANSWER_SCREEN = {
+        components: [
+            "Combined Final Answer",
+            "Key Findings",
+            "Important Disagreements",
+            "Sources",
+            "Copy Button",
+            "Share Button",
+            "Regenerate Button"
+        ]
+    },
+
+    HISTORY_SCREEN = {
+        components: [
+            "Previous Discussions",
+            "Search History",
+            "Rename Discussion",
+            "Delete Discussion"
+        ]
+    },
+
+    SETTINGS_SCREEN = {
+        components: [
+            "AI Provider Settings",
+            "Model Selection",
+            "Language Selection",
+            "Theme Selection",
+            "Discussion Depth",
+            "Privacy Settings",
+            "API Status"
+        ]
+    }
+];
+
+
+// =====================================
+// 5. AI PROVIDER INTEGRATION
+// =====================================
+
+AI_PROVIDERS = [
+    "OpenAI",
+    "Google Gemini",
+    "Anthropic Claude"
+];
+
+PROVIDER_REQUIREMENTS = {
+    secure_api_keys: true,
+    backend_only: true,
+    retry_failed_requests: true,
+    error_handling: true,
+    provider_selection: true,
+    usage_tracking: true
+};
+
+
+// =====================================
+// 6. DISCUSSION DEPTH
+// =====================================
+
+DISCUSSION_MODES = {
+
+    QUICK: {
+        independent_answers: 3,
+        review_rounds: 1
+    },
+
+    BALANCED: {
+        independent_answers: 3,
+        review_rounds: 2
+    },
+
+    DEEP: {
+        independent_answers: 3,
+        review_rounds: 3
+    }
+};
+
+
+// =====================================
+// 7. ADDITIONAL FEATURES
+// =====================================
+
+FEATURES = [
+    "Copy Individual AI Response",
+    "Copy Final Answer",
+    "Share Discussion",
+    "Export Discussion",
+    "Save Important Answers",
+    "Search Chat History",
+    "Regenerate Response",
+    "Stop Discussion",
+    "Retry Failed Requests",
+    "Loading Indicators",
+    "API Usage Tracking",
+    "Cost Estimation"
+];
+
+
+// =====================================
+// 8. DATABASE STRUCTURE
+// =====================================
+
+DATABASE_TABLES = {
+
+    USERS: [
+        "id",
+        "created_at",
+        "settings"
+    ],
+
+    DISCUSSIONS: [
+        "id",
+        "user_id",
+        "question",
+        "final_answer",
+        "created_at"
+    ],
+
+    AI_RESPONSES: [
+        "id",
+        "discussion_id",
+        "agent_name",
+        "model_name",
+        "response",
+        "round_number",
+        "created_at"
+    ],
+
+    API_CONFIGURATIONS: [
+        "id",
+        "provider",
+        "model",
+        "enabled"
+    ]
+};
+
+
+// =====================================
+// 9. SECURITY REQUIREMENTS
+// =====================================
+
+SECURITY = {
+    api_keys_in_frontend: false,
+    secrets_in_public_github: false,
+    backend_secret_storage: true,
+    input_validation: true,
+    secure_network_requests: true,
+    user_data_protection: true
+};
+
+
+// =====================================
+// 10. DEVELOPMENT WORKFLOW
+// =====================================
+
+DEVELOPMENT_STAGES = [
+
+    "01. Project Setup",
+    "02. Mobile UI Development",
+    "03. Navigation Setup",
+    "04. Backend Development",
+    "05. AI Provider Integration",
+    "06. Multi-Agent Discussion Engine",
+    "07. Final Answer Engine",
+    "08. Chat History",
+    "09. Settings and Preferences",
+    "10. Security Implementation",
+    "11. Testing and Debugging",
+    "12. Android App Build"
+];
+
+
+// =====================================
+// 11. FINAL PROJECT REQUIREMENTS
+// =====================================
+
+FINAL_REQUIREMENTS = {
+    real_ai_agents: true,
+    independent_ai_analysis: true,
+    agent_to_agent_review: true,
+    collaborative_final_answer: true,
+    mobile_responsive_ui: true,
+    hindi_support: true,
+    secure_backend: true,
+    github_source_code: true,
+    scalable_architecture: true
+};
+
+
+// =====================================
+// 12. DEVELOPMENT INSTRUCTIONS
+// =====================================
+
+DEVELOPER_RULES = [
+    "Build a genuinely functional application",
+    "Do not use hardcoded fake AI responses",
+    "Use real AI API integrations",
+    "Keep frontend and backend separate",
+    "Write clean TypeScript code",
+    "Explain every development step in Hindi",
+    "Provide complete copy-ready code",
+    "Specify the exact file for every code block",
+    "Never expose API secrets",
+    "Test every important feature"
+];
+
+START_PROJECT = true;
+FIRST_TASK = "Create the initial project architecture";
+
+TEACHING_LANGUAGE = "Simple Hindi";
+LEARNING_LEVEL = "Complete Beginner";
+USER_DEVICE = "Samsung Galaxy S25 Ultra";
+COMPUTER_AVAILABLE = false;
+
+INSTRUCTION = "Teach one small step at a time. Wait for user confirmation before proceeding.";
